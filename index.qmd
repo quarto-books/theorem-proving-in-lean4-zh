@@ -1,0 +1,5 @@
+# Lean 4 定理证明 {.unnumbered}
+
+[Lean-zh 项目组](https://github.com/Lean-zh) 译
+
+本书假定你使用 Lean 4 `4.26.0`。安装方式参见 [Lean 4 中文社区](https://www.leanprover.cn/) 中的 [安装指南](https://www.leanprover.cn/install/) 一节。原版指南在[这里](https://lean-lang.org/documentation/setup/)。 本书的第一版为 Lean 2 编写，Lean 3 版请访问 [此处](https://leanprover.github.io/theorem_proving_in_lean/)。

@@ -1,0 +1,9 @@
+# 简介 {#Intro}
+
+{{< include Intro/_section.qmd >}}
+
+{{< include Intro/_lean.qmd >}}
+
+{{< include Intro/_section-2.qmd >}}
+
+{{< include Intro/_section-3.qmd >}}

@@ -1,0 +1,29 @@
+project:
+  type: book
+
+book:
+  title: "Lean 4 定理证明"
+  author:
+    - "Jeremy Avigad"
+    - "Leonardo de Moura"
+    - "Soonho Kong"
+    - "Sebastian Ullrich"
+  chapters:
+    - index.qmd
+    - Intro.qmd
+    - DependentTypeTheory.qmd
+    - PropositionsAndProofs.qmd
+    - QuantifiersEquality.qmd
+    - Tactics.qmd
+    - InteractingWithLean.qmd
+    - InductiveTypes.qmd
+    - InductionAndRecursion.qmd
+    - StructuresAndRecords.qmd
+    - TypeClasses.qmd
+    - Conv.qmd
+    - AxiomsComputation.qmd
+
+format:
+  html:
+    theme: cosmo
+    toc: true
