@@ -25,6 +25,10 @@ inductive foo : ... → Sort u where
 ` 是类型族 `Eq a x
 ` 中唯一有居留元的类型。Lean 生成的消去原理如下：
 
+```lean
+universe u v
+```
+
 一个显著的事实是，所有关于相等的基本公理都来自构造子 `refl` 和消去器 `Eq.rec`。 然而，相等的定义是不典型的，参见 公理化细节 一节的讨论。
 
 递归器 `Eq.rec` 也被用来定义代换：
@@ -32,6 +36,11 @@ inductive foo : ... → Sort u where
 你也可以使用 `match` 定义 `subst`。
 
 实际上，Lean 使用基于生成的辅助函数（如 `Eq.casesOn` 和 `Eq.ndrec`）的定义来编译 `match` 表达式， 而这些辅助函数本身是使用 `Eq.rec` 定义的。
+
+```lean
+set_option pp.all true
+#print subst.match_1_1
+```
 
 使用递归器或 `match` 处理 `h₁ : a = b`，我们可以假设 `a` 和 `b` 是相同的， 在这种情况下，`p b` 和 `p a` 是相同的。
 

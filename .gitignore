@@ -5,3 +5,5 @@
 # OS / Editor
 .DS_Store
 *.swp
+
+**/*.quarto_ipynb

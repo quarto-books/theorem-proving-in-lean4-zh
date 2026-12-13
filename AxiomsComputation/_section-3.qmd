@@ -10,17 +10,35 @@ Similar to propositional extensionality, function extensionality asserts that an
 
 Suppose that for `α : Type u` we define the `Set``α`` := α → Prop` to denote the type of subsets of `α`, essentially identifying subsets with predicates. By combining `funext` and `propext`, we obtain an extensional theory of such sets:
 
+```lean
+namespace Set
+
+end Set
+```
+
 假设对于 `α : Type u`，我们定义 `Set``α`` := α → Prop` 来表达 `α` 子集的类型， 本质上是用谓词来表示子集。通过组合 `funext` 和 `propext`， 我们得到了一个这样的集合的外延性理论：
 
 然后我们可以继续定义空集和集合交集，例如，并证明集合恒等式：
 
 以下是函数外延性如何阻碍 Lean 内核中计算的示例：
 
+```lean
+-- evaluates to 0
+#eval val
+-- 0
+```
+
 首先，我们使用函数外延性证明两个函数 `f` 和 `g` 相等， 然后我们通过在类型中将 `f` 替换为 `g` 来转换类型为 `Nat
 ` 的 `0`。 当然，这种转换是空洞的，因为 `Nat
 ` 不依赖于 `f`。但这足以造成破坏： 在系统的计算规则下，我们现在有一个 `Nat
 ` 的封闭项，它不会归约为一个数值。 在这种情况下，我们可能会试图将表达式归约为 `0`。但在非平凡的例子中， 消除转换会改变项的类型，这可能会使周围的表达式类型不正确。 然而，虚拟机在将表达式求值为 `0` 方面没有任何问题。 这是一个类似的人为示例，展示了 `propext
 ` 如何造成阻碍：
+
+```lean
+-- evaluates to 0
+#eval val
+-- 0
+```
 
 当前的研究项目，包括*观察类型论（Observational Type Theory）*和*立方类型论（Cubical Type Theory）*的工作， 旨在以允许涉及函数外延性、商等的转换进行归约的方式扩展类型论。 但解决方案并不那么明确，Lean 的底层演算规则也不支持这种归约。
 

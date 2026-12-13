@@ -7,9 +7,18 @@
 
 有时，你可能会发现类型类推导无法找到预期的实例，或者更糟糕的是，陷入无限循环并超时。 为了在这些情况下帮助调试，Lean 允许你请求搜索的追踪：
 
-如果你使用的是 VS Code，你可以通过将鼠标悬停在相关的定理或定义上， 或者使用  打开消息窗口来读取结果。
+```lean
+set_option trace.Meta.synthInstance true
+```
+
+如果你使用的是 VS Code，你可以通过将鼠标悬停在相关的定理或定义上， 或者使用 `Ctrl` 打开消息窗口来读取结果。
 
 你还可以使用以下选项限制搜索：
+
+```lean
+set_option synthInstance.maxHeartbeats 10000
+set_option synthInstance.maxSize 400
+```
 
 选项 `synthInstance.maxHeartbeats` 指定了每个类型类解析问题的最大心跳数。 心跳是（小的）内存分配次数（以千为单位），0 表示没有限制。 选项 `synthInstance.maxSize` 是在类型类实例合成过程中用于构造解决方案的最大实例数。
 

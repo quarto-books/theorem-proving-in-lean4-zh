@@ -28,6 +28,10 @@ Lean 知道自然数上的通常顺序 `<` 是良基的。它还知道许多从�
 
 这本质上是标准库中自然数除法的定义。
 
+```lean
+open Nat
+```
+
 详译器（Elaborator）可以使这样的定义更加方便。它接受下列内容：
 
 当 Lean 遇到递归定义时，它首先尝试结构递归，失败时才返回到良基递归。Lean 使用 `decreasing_tactic` 来显示递归应用会越来越小。 上面例子中的辅助命题 `x - y < x` 应该被视为这种策略的提示。
@@ -57,6 +61,13 @@ Lean 知道自然数上的通常顺序 `<` 是良基的。它还知道许多从�
 
 回想一下，使用 `sorry` 等同于使用一个新的公理，应该避免。在下面的例子中，我们使用 `sorry` 来证明 `False`。 命令 `#print axioms unsound` 显示 `unsound` 依赖于用于实现 `sorry` 的不安全公理 `sorryAx
 `。
+
+```lean
+-- `unsound 0` is a proof of `False`
+
+#print axioms unsound
+-- 'unsound' depends on axioms: [sorryAx]
+```
 
 总结：
 

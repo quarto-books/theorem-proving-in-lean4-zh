@@ -4,20 +4,46 @@
 
 `inductive` 命令创建了一个新类型 `Weekday`。构造子都在 `Weekday` 命名空间中。
 
+```lean
+open Weekday
+```
+
 在声明 `Weekday` 归纳类型时，可以省略 `: Weekday`。
 
 把 `sunday`、`monday`、... 、`saturday` 看作是 `Weekday` 的不同元素，没有其他有区别的属性。 消去规则 `Weekday.rec`，与 `Weekday` 类型及其构造子一起定义。它也被称为 **递归器（Recursor）**， 它是使该类型“归纳”的原因：它允许我们通过给每个构造子分配相应的值来定义 `Weekday` 的函数。 直观的说，归纳类型是由构造子详尽地生成的，除了它们构造的元素外，没有其他元素。
 
 我们将使用 `match` 表达式来定义一个从 `Weekday` 到自然数的函数：
 
+```lean
+open Weekday
+```
+
 在使用 Lean 的逻辑时，`match` 表达式是使用声明归纳类型时生成的 *递归器（recursor）* `Weekday.rec` 来编译的。 这确保了结果项在类型论中是良定义的。对于编译后的代码，`match` 的编译方式与其他函数式编程语言相同。
+
+```lean
+open Weekday
+
+set_option pp.all true
+```
 
 当声明一个归纳数据类型时，你可以使用 `deriving Repr` 来指示 Lean 生成一个函数，将 `Weekday` 对象转换为文本。 这个函数被 `#eval` 命令用来显示 `Weekday` 对象。如果不存在 `Repr
 `，`#eval` 会尝试当场派生一个。
 
+```lean
+open Weekday
+
+#eval tuesday
+-- Weekday.tuesday
+```
+
 将与某一结构相关的定义和定理归入同名的命名空间通常很有用。例如，我们可以将 `numberOfDay` 函数放在 `Weekday` 命名空间中。 然后当我们打开命名空间时，我们就可以使用较短的名称。
 
 我们可以定义从 `Weekday` 到 `Weekday` 的函数：
+
+```lean
+namespace Weekday
+end Weekday
+```
 
 我们如何证明对于任何 Weekday `d`，`next (previous d) = d` 的一般定理？ 你可以使用 `match` 为每个构造子提供该主张的证明：
 
